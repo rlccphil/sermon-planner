@@ -1,5 +1,5 @@
 /* Service worker: lets the app shell open fast and offline. Data always comes live from the server. */
-const CACHE = 'sermon-planner-v1';
+const CACHE = 'sermon-planner-v3';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo-green.png', 'logo-white.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

@@ -1,7 +1,7 @@
 {
-  "name": "2027 Sermon Series Planner",
+  "name": "Sermon Series Planner",
   "short_name": "Sermon Plan",
-  "description": "Twelve monthly sermon series mapped to the Philippine calendar, so the Word feeds those who are committed and welcomes those who are still wondering.",
+  "description": "Twelve monthly sermon series mapped to the Philippine calendar, with Sundays and holidays that adjust to the year you choose.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
