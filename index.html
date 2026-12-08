@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 Sermon Series Planner | RLCC</title>
+<meta name="description" content="Twelve monthly sermon series mapped to the Philippine calendar, so the Word feeds those who are committed and welcomes those who are still wondering.">
+<meta name="theme-color" content="#365233">
+
+<!-- Social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Real Life Christian Communities">
+<meta property="og:title" content="2027 Sermon Series Planner">
+<meta property="og:description" content="Twelve monthly sermon series mapped to the Philippine calendar, so the Word feeds those who are committed and welcomes those who are still wondering.">
+<meta property="og:url" content="https://rlccphil.github.io/sermon-planner/">
+<meta property="og:image" content="https://rlccphil.github.io/sermon-planner/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Real Life Christian Communities: 2027 Sermon Series Planner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 Sermon Series Planner">
+<meta name="twitter:description" content="Twelve monthly sermon series mapped to the Philippine calendar, so the Word feeds those who are committed and welcomes those who are still wondering.">
+<meta name="twitter:image" content="https://rlccphil.github.io/sermon-planner/og-image.png">
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sermon Plan">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --forest:#365233; --forest-deep:#243a22; --leaf:#4d7348;
+  --sage-50:#f4f7f2; --sage-100:#e6eee3; --sage-200:#cfdccb; --sage-400:#8fa98a;
+  --ink:#1c281b; --muted:#566554; --wheat:#e2b04a; --wheat-ink:#6e4a08; --danger:#9b3b2f;
+  --head:'Literata',Georgia,'Times New Roman',serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --tabh:64px; --ntabs:2;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sage-50);color:var(--ink);font:400 17px/1.55 var(--body);min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--forest)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--wheat);outline-offset:2px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--sage-200);padding-top:env(safe-area-inset-top)}
+.top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px}
+.top img{height:30px;width:auto;display:block;max-width:100%}
+.top .btn{white-space:nowrap;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.2;min-height:46px}
+.btn-primary{background:var(--forest);color:#fff}
+.btn-primary:hover{background:var(--forest-deep)}
+.btn-ghost{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 2px var(--forest)}
+.btn-ghost:hover{background:var(--sage-100)}
+.btn-sm{padding:8px 16px;min-height:38px;font-size:15px}
+.btn[disabled]{opacity:.6;cursor:default}
+.link{background:none;border:0;padding:4px 2px;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px}
+.link:hover{color:var(--forest)}
+
+/* welcome */
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 40px}
+.welcome{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start;padding-top:24px}
+.kicker{margin:0 0 12px;color:var(--muted);font-weight:600}
+.welcome h1{margin:0 0 16px;font:700 clamp(34px,5.4vw,54px)/1.08 var(--head);letter-spacing:-.01em;color:var(--forest)}
+.lead{font-size:19px;max-width:46ch;margin:0 0 20px}
+.points{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
+.points li{display:flex;gap:12px;align-items:flex-start}
+.points .tick{flex:none;width:28px;height:28px;border-radius:50%;background:var(--sage-100);color:var(--forest);display:grid;place-items:center;margin-top:1px}
+.card{background:#fff;border:1px solid var(--sage-200);border-radius:20px;padding:26px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--sage-100);border-radius:999px;padding:4px;margin-bottom:20px}
+.auth-tabs button{border:0;background:transparent;border-radius:999px;padding:10px;font-weight:600;cursor:pointer;color:var(--muted)}
+.auth-tabs button[aria-selected=true]{background:#fff;color:var(--forest);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+label.f{display:block;font-weight:600;margin:0 0 14px;font-size:15px}
+label.f input,label.f textarea,label.f select{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid var(--sage-400);border-radius:10px;background:#fff;font-weight:400;font-size:17px}
+label.f input:focus,label.f textarea:focus,label.f select:focus{outline:3px solid var(--wheat);outline-offset:0;border-color:var(--forest)}
+.hint{color:var(--muted);font-size:15px;margin:12px 0 0}
+.err{color:var(--danger);font-size:15px;margin:0 0 12px;font-weight:600}
+.ok-box{background:var(--sage-100);border-radius:14px;padding:18px 20px}
+.ok-box h3{margin:0 0 6px;font:700 22px/1.2 var(--head);color:var(--forest)}
+.ok-box p{margin:0}
+
+/* app shell */
+.app{max-width:760px;margin:0 auto;padding:20px 20px calc(var(--tabh) + 120px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--sage-200);display:grid;grid-template-columns:repeat(var(--ntabs),1fr);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;background:none;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;min-height:var(--tabh)}
+.tabs button[aria-current=page]{color:var(--forest)}
+.tabs button[aria-current=page] svg{stroke-width:2.4}
+.h1{margin:6px 0 4px;font:700 28px/1.2 var(--head);color:var(--forest)}
+.lead2{margin:0 0 14px;color:var(--muted)}
+.stack{display:grid;gap:14px}
+.row-b{display:flex;gap:10px;flex-wrap:wrap}
+.toggle{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.toggle input{width:22px;height:22px;margin-top:2px;accent-color:var(--forest)}
+.p-note{display:block;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.helpline{margin:18px 0 0;color:var(--muted);font-size:15px}
+.empty{background:#fff;border:2px dashed var(--sage-400);border-radius:16px;padding:18px;color:var(--muted);margin:0 0 18px}
+.list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--sage-200);border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.item span{overflow-wrap:anywhere}
+.addbar{background:var(--sage-100);border-radius:16px;padding:16px;display:grid;gap:10px}
+.addbar input{width:100%;padding:12px 14px;border:1.5px solid var(--sage-400);border-radius:10px;background:#fff;font-size:17px}
+.only-wide{display:none}
+@media (min-width:900px){.only-wide{display:inline-flex}}
+
+#toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:60;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+.demo{background:var(--wheat);color:#3a2704;text-align:center;padding:6px 12px;font-size:14px;font-weight:600}
+
+@media (max-width:860px){.welcome{grid-template-columns:1fr;gap:28px}}
+@media (max-width:480px){.top .long{display:none}.top-in{padding:10px 14px}}
+@media (min-width:720px){
+  .tabs{position:static;border:0;background:none;max-width:760px;margin:0 auto;padding:12px 20px 0;display:flex;gap:6px}
+  .tabs button{flex-direction:row;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;font-size:15px}
+  .tabs button[aria-current=page]{background:var(--sage-100)}
+  .app{padding-bottom:140px}
+  #toast{bottom:24px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== APP STYLES (add this app's own CSS below) ===== */
+@media (min-width:900px){.app{max-width:1080px}.tabs{max-width:1080px}}
+.h2{margin:10px 0 2px;font:700 21px/1.25 var(--head);color:var(--forest)}
+.h3{margin:8px 0 4px;font:700 18px/1.25 var(--head);color:var(--forest)}
+.kpi{margin:0 0 14px;color:var(--muted);font-size:15px}.kpi strong{color:var(--forest)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border:1.5px solid var(--sage-400);background:#fff;color:var(--forest);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--forest);color:#fff;border-color:var(--forest)}
+.chip[disabled]{cursor:default;opacity:.85}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin:0 0 18px}
+.mcard{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--sage-200);border-radius:20px;padding:16px;cursor:pointer}
+.mcard:hover{border-color:var(--leaf)}.mcard.fd{border-color:#ecd49a}
+.mcard>span{display:block;margin-bottom:8px;overflow-wrap:anywhere}
+.mtop{display:flex!important;justify-content:space-between;align-items:center;gap:8px}
+.mon{color:var(--muted);font-size:14px;letter-spacing:.04em}
+.mname{font-weight:600}.anchor{color:var(--muted);font-size:14px}
+.stitle{font:700 19px/1.3 var(--head);color:var(--forest)}.scr{color:var(--leaf);font-weight:600;font-size:15px}
+.aud{font-size:14px;color:var(--muted);display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aud b{color:var(--ink);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-right:4px}
+.loop{font-size:14px;font-weight:600;color:var(--forest);margin:4px 0 0!important}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.tag.fd{background:#fbefd0;color:var(--wheat-ink)}.tag.cg{background:var(--sage-100);color:var(--forest)}
+label.f textarea{resize:vertical;line-height:1.45}
+.ro p{margin:2px 0 0;overflow-wrap:anywhere}
+.tr-fd{border-color:#ecd49a}
+.bl{margin:0;padding-left:20px;display:grid;gap:6px}
+.loopr{display:flex;gap:14px;align-items:flex-start}
+.day{flex:none;background:var(--forest);color:#fff;border-radius:12px;padding:8px 10px;min-width:54px;text-align:center;font-size:14px}
+.wl{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+.cfwrap{position:fixed;inset:0;z-index:50;background:rgba(28,40,27,.55);display:grid;place-items:center;padding:20px}
+.cfwrap .card{max-width:420px;width:100%}
+@media print{.top,#nav,.demo,#toast,.noprint,.cfwrap{display:none!important}body{background:#fff}.app{max-width:none;padding:0}.pm{break-inside:avoid}}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a href="./" aria-label="Real Life Christian Communities, 2027 Sermon Series Planner home"><img src="logo-green.png" alt="Real Life Christian Communities" width="270" height="30"></a>
+    <a class="btn btn-ghost btn-sm" id="courseTop" href="#" hidden><span><span class="long">Open the </span>course</span></a>
+  </div>
+</header>
+<div id="demoBar" class="demo" hidden>Preview mode: nothing is saved to a server. Log in with any email and the passcode 123456.</div>
+
+<div id="nav"></div>
+<main id="app" aria-live="polite"><div class="loading">Loading…</div></main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     RLCC CHATBOT: paste the chatbot embed code just below this line.
+     It floats over the app so people can write to Pastor Bong.
+     ============================================================ -->
+
+<!-- ================= END CHATBOT ================= -->
+
+<script>
+/* ===================== CONFIG ===================== */
+const CONFIG = {
+  API: 'PASTE_APPS_SCRIPT_EXEC_URL_HERE',   // the Web app /exec URL from Apps Script
+  COURSE_URL: '',             // leave empty when the app has no related course
+};
+const DEMO = CONFIG.API.indexOf('PASTE_') === 0;
+const HAS_COURSE = !!CONFIG.COURSE_URL;
+
+/* ===================== ICONS ===================== */
+const svg = (p, s=24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  home: svg('<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/>', 22),
+  course: svg('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>', 22),
+  you: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>', 22),
+  check: svg('<path d="M20 6 9 17l-5-5"/>', 16),
+};
+
+/* ===================== CORE (rarely changes) ===================== */
+const S = { view:'boot', authTab:'signup', tab:'', data:null, busy:false, err:'', info:'', focus:'' };
+const $app = document.getElementById('app'), $nav = document.getElementById('nav'), $toast = document.getElementById('toast');
+let deferredInstall = null;
+
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const first = n => String(n||'').trim().split(/\s+/)[0] || 'friend';
+const greeting = () => { const h = new Date().getHours(); return h<12?'Good morning':h<18?'Good afternoon':'Good evening'; };
+
+function getSession(){ try{ return JSON.parse(localStorage.getItem('hw.session.sermon-planner')||'null'); }catch(e){ return null; } }
+function setSession(v){ try{ localStorage.setItem('hw.session.sermon-planner', JSON.stringify(v)); }catch(e){} }
+function clearSession(){ try{ localStorage.removeItem('hw.session.sermon-planner'); }catch(e){} }
+function cred(){ const s = getSession() || {}; return { email:s.email, passcode:s.passcode }; }
+
+let toastT;
+function toast(msg){ $toast.textContent = msg; $toast.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(()=>$toast.classList.remove('show'), 2600); }
+
+/* The route name is applied last so a payload field can never overwrite it. */
+async function api(action, data){
+  const body = Object.assign({}, data || {}, { action });
+  if (DEMO) return mock(body);
+  try{
+    const res = await fetch(CONFIG.API, { method:'POST', body: JSON.stringify(body), redirect:'follow' });
+    return await res.json();
+  }catch(e){
+    return { ok:false, error:'network', message:'We could not reach the server. Check your connection and try again.' };
+  }
+}
+/* Call an authenticated action. Returns the response; when it carries a full state, adopt it. */
+async function call(action, data){
+  const r = await api(action, Object.assign(cred(), data || {}));
+  if (r.ok && r.member) S.data = r;
+  return r;
+}
+
+function allTabs(){
+  const t = APP_TABS.slice();
+  if (HAS_COURSE) t.push({ k:'course', label:'Course', icon:IC.course, html:courseHTML });
+  t.push({ k:'you', label:'You', icon:IC.you, html:youHTML });
+  return t;
+}
+
+async function boot(){
+  document.getElementById('demoBar').hidden = !DEMO;
+  if (HAS_COURSE) { const c = document.getElementById('courseTop'); c.hidden = false; c.href = CONFIG.COURSE_URL; c.target = '_blank'; c.rel = 'noopener'; }
+  S.tab = APP_TABS[0].k;
+  if (!getSession()) { S.view = 'welcome'; return render(); }
+  S.view = 'boot'; render();
+  const r = await api('state', cred());
+  if (r.ok) { S.data = r; S.view = 'app'; }
+  else if (r.error === 'network') { S.view = 'app'; S.data = null; S.err = r.message; }
+  else { clearSession(); S.view = 'welcome'; S.err = r.error==='pending' ? '' : (r.message||''); }
+  render();
+}
+async function refresh(){ const r = await api('state', cred()); if (r.ok) { S.data = r; render(); } }
+
+async function doSignup(name, email){
+  S.busy = true; S.err = ''; render();
+  const r = await api('signup', { name, email });
+  S.busy = false;
+  if (r.ok && r.status === 'pending') { S.view = 'pending'; S.pendingEmail = email; }
+  else if (r.ok) { S.authTab = 'login'; S.info = r.message || ''; }
+  else S.err = r.message || 'Something went wrong. Please try again.';
+  render();
+}
+async function doLogin(email, passcode){
+  S.busy = true; S.err = ''; S.info = ''; render();
+  const r = await api('login', { email, passcode });
+  S.busy = false;
+  if (r.ok) { setSession({ email: email.trim().toLowerCase(), passcode: passcode.trim() }); S.data = r; S.view = 'app'; S.tab = APP_TABS[0].k; }
+  else S.err = r.message || 'Could not log in. Please try again.';
+  render();
+}
+async function doResend(email){
+  if (!email) { S.err = 'Type your email first, then ask for the passcode again.'; return render(); }
+  const r = await api('resend', { email });
+  S.err = ''; S.info = r.message || 'If that email is approved, we have sent the passcode.'; render();
+}
+function logout(){ clearSession(); S.data = null; S.view = 'welcome'; S.authTab = 'login'; S.info = ''; S.err = ''; render(); window.scrollTo(0,0); }
+async function setOptIn(on){
+  S.data.member.emailOptIn = on;
+  const r = await api('setPrefs', Object.assign(cred(), { emailOptIn:on }));
+  toast(r.ok ? (on ? 'Emails are on' : 'Emails are off') : 'Could not save that setting');
+}
+function openCourse(side){
+  const url = CONFIG.COURSE_URL; if (!url) return;
+  if (side && window.innerWidth >= 900) {
+    const w = Math.floor(screen.availWidth/2), h = screen.availHeight;
+    const win = window.open(url, 'appCourse', `popup=yes,width=${w},height=${h},left=${w},top=0`);
+    if (win) { toast('Snap this window to the left half of your screen to read side by side.'); return; }
+  }
+  window.open(url, '_blank', 'noopener');
+}
+
+/* ---------- render ---------- */
+function render(){
+  if (S.view === 'boot') { $nav.innerHTML=''; $app.innerHTML = '<div class="loading">Loading…</div>'; return; }
+  if (S.view === 'welcome') { $nav.innerHTML=''; $app.innerHTML = welcomeHTML(); return; }
+  if (S.view === 'pending') { $nav.innerHTML=''; $app.innerHTML = pendingHTML(); return; }
+  if (!S.data) { $nav.innerHTML=''; $app.innerHTML = `<div class="app"><div class="card"><p class="err">${esc(S.err)}</p><button class="btn btn-primary" data-act="retry">Try again</button></div></div>`; return; }
+  const tabs = allTabs();
+  document.documentElement.style.setProperty('--ntabs', tabs.length);
+  $nav.innerHTML = `<nav class="tabs" aria-label="Main">${tabs.map(t=>`<button data-act="tab" data-v="${t.k}" ${S.tab===t.k?'aria-current="page"':''}>${t.icon}<span>${esc(t.label)}</span></button>`).join('')}</nav>`;
+  const cur = tabs.find(t=>t.k===S.tab) || tabs[0];
+  $app.innerHTML = `<div class="app">${cur.html()}</div>`;
+  if (S.focus) { const i = $app.querySelector(S.focus); S.focus = ''; if (i) i.focus(); }
+}
+
+function welcomeHTML(){
+  const signup = S.authTab === 'signup';
+  return `<div class="wrap"><div class="welcome">
+    <section class="intro" aria-labelledby="t">
+      ${WELCOME.kicker ? `<p class="kicker">${esc(WELCOME.kicker)}</p>` : ''}
+      <h1 id="t">${esc(WELCOME.headline)}</h1>
+      <p class="lead">${esc(WELCOME.lead)}</p>
+      ${WELCOME.points.length ? `<ul class="points">${WELCOME.points.map(p=>`<li><span class="tick">${IC.check}</span><span>${esc(p)}</span></li>`).join('')}</ul>` : ''}
+      ${HAS_COURSE ? `<button class="btn btn-ghost" data-act="course">Take the course alongside the app</button>` : ''}
+    </section>
+    <section class="auth card" aria-label="Request access or log in">
+      <div class="auth-tabs" role="tablist">
+        <button role="tab" aria-selected="${signup}" data-act="authtab" data-v="signup">Request access</button>
+        <button role="tab" aria-selected="${!signup}" data-act="authtab" data-v="login">Log in</button>
+      </div>
+      ${S.err ? `<p class="err" role="alert">${esc(S.err)}</p>` : ''}
+      ${S.info ? `<p class="ok-box" style="margin-bottom:14px">${esc(S.info)}</p>` : ''}
+      ${signup ? `
+      <form data-form="signup" novalidate>
+        <label class="f">Your name<input name="name" autocomplete="name" required></label>
+        <label class="f">Your email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+        <button class="btn btn-primary" style="width:100%" ${S.busy?'disabled':''}>${S.busy?'Sending…':'Request access'}</button>
+        <p class="hint">${esc(WELCOME.approvalNote)}</p>
+      </form>` : `
+      <form data-form="login" novalidate>
+        <label class="f">Your email<input name="email" type="email" autocomplete="email" inputmode="email" required value="${esc((getSession()||{}).email||'')}"></label>
+        <label class="f">Passcode<input name="passcode" inputmode="numeric" autocomplete="one-time-code" required></label>
+        <button class="btn btn-primary" style="width:100%" ${S.busy?'disabled':''}>${S.busy?'Checking…':'Log in'}</button>
+        <p class="hint"><button type="button" class="link" data-act="resend">Email me my passcode again</button></p>
+      </form>`}
+    </section>
+  </div></div>`;
+}
+
+function pendingHTML(){
+  return `<div class="wrap" style="max-width:620px"><div class="card ok-box" style="padding:28px">
+    <h3>Request received</h3>
+    <p style="margin-bottom:18px">Thank you. Your request will be reviewed, and your passcode will be emailed to <strong>${esc(S.pendingEmail||'you')}</strong> once it is approved.</p>
+    <div class="row-b">${HAS_COURSE ? `<button class="btn btn-primary" data-act="course">Open the course</button>` : ''}<button class="btn btn-ghost" data-act="backwelcome">Back</button></div>
+  </div></div>`;
+}
+
+function courseHTML(){
+  return `<h1 class="h1">The course</h1>
+    <div class="card stack">
+      <p style="margin:0">${esc(COURSE_BLURB)}</p>
+      <div class="row-b"><button class="btn btn-primary" data-act="course">Open the course</button><button class="btn btn-ghost only-wide" data-act="coursesplit">Open beside this app</button></div>
+      <p class="hint" style="margin:0">On a computer, “beside this app” opens the course in a half-width window so you can read and respond at the same time.</p>
+    </div>`;
+}
+
+function youHTML(){
+  const m = S.data.member, ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  return `<h1 class="h1">You</h1>
+    <div class="card stack">
+      <div><strong>${esc(m.name)}</strong><br><span class="p-note">${esc(m.email)}</span></div>
+      <label class="toggle"><input type="checkbox" data-act-input="optin" ${m.emailOptIn?'checked':''}><span><strong>Emails from this app</strong><br><span class="p-note">Reminders and encouragement, if this app sends any.</span></span></label>
+      ${deferredInstall ? `<div><button class="btn btn-ghost btn-sm" data-act="install">Install on this device</button></div>` : (ios ? `<p class="hint" style="margin:0">To install on iPhone or iPad: tap Share, then Add to Home Screen.</p>` : '')}
+      <div><button class="btn btn-ghost btn-sm" data-act="logout">Log out</button></div>
+    </div>
+    <p class="helpline">Need help or have a challenge? Use the chat button to write to Pastor Bong.</p>`;
+}
+
+/* ---------- events ---------- */
+$app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, v = b.dataset.v;
+  if (a==='authtab') { S.authTab = v; S.err=''; S.info=''; render(); }
+  else if (a==='course') openCourse(false);
+  else if (a==='coursesplit') openCourse(true);
+  else if (a==='backwelcome') { S.view='welcome'; render(); }
+  else if (a==='resend') { doResend(b.closest('form').elements.email.value.trim()); }
+  else if (a==='logout') logout();
+  else if (a==='retry') boot();
+  else if (a==='install' && deferredInstall) { deferredInstall.prompt(); deferredInstall.userChoice.finally(()=>{ deferredInstall=null; render(); }); }
+  else appClick(a, b);
+});
+$nav.addEventListener('click', e => {
+  const b = e.target.closest('[data-act=tab]'); if (!b) return;
+  S.tab = b.dataset.v; render(); window.scrollTo(0,0);
+  if (typeof appTabOpened === 'function') appTabOpened(S.tab);
+});
+$app.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, t = f.dataset.form;
+  if (t==='signup') { const n = f.elements.name.value.trim(), m = f.elements.email.value.trim(); if (!n || !m) { S.err='Please enter your name and email.'; return render(); } doSignup(n, m); }
+  else if (t==='login') { const m = f.elements.email.value.trim(), p = f.elements.passcode.value.trim(); if (!m || !p) { S.err='Please enter your email and passcode.'; return render(); } doLogin(m, p); }
+  else appSubmit(f);
+});
+$app.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.actInput==='optin') setOptIn(t.checked);
+  else appChange(t);
+});
+
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (S.view==='app' && S.tab==='you') render(); });
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+/* ---------- preview mode (no server): core actions + the app's own mock ---------- */
+function mock(b){
+  const key = 'app.demo.sermon-planner';
+  let db; try{ db = JSON.parse(localStorage.getItem(key)||'null'); }catch(e){}
+  db = db || { name:'Friend', opt:true, app:{} };
+  const save = () => { try{ localStorage.setItem(key, JSON.stringify(db)); }catch(e){} };
+  const state = email => Object.assign({ ok:true, member:{ name:db.name, email:email||'demo@example.com', role:'admin', isAdmin:true, emailOptIn:db.opt } }, appMockState(db.app));
+  return new Promise(res => setTimeout(() => {
+    switch(b.action){
+      case 'signup': return res({ ok:true, status:'pending' });
+      case 'resend': return res({ ok:true, message:'If that email is approved, we have sent the passcode to it.' });
+      case 'login': case 'state':
+        if (String(b.passcode)!=='123456') return res({ ok:false, error:'auth', message:'That email and passcode do not match.' });
+        if (b.action==='login' && b.email && db.name==='Friend') { db.name = (b.email.split('@')[0]||'Friend').replace(/^./,c=>c.toUpperCase()); save(); }
+        return res(state(b.email));
+      case 'setPrefs': db.opt = !!b.emailOptIn; save(); return res({ ok:true });
+    }
+    const r = appMock(b, db.app);
+    save();
+    res(r === undefined ? { ok:false, error:'unknown_action' } : (r.ok && r.stateChanged ? state(b.email) : r));
+  }, 120));
+}
+
+/* ===================== APP: 2027 Sermon Series Planner ===================== */
+const DEFAULT_PLAN = [{"id":"jan","number":1,"shortName":"JAN","name":"January 2027","quarter":"Q1","sundays":["Jan 3","Jan 10","Jan 17","Jan 24","Jan 31"],"phAnchor":"New Year Reset / Back to Work & School (Jan 4)","culturalBridge":null,"track":"FRONT_DOOR","seriesTitle":"First Things First: Resetting 2027 with Purpose","coreScripture":"Matthew 6:25–34 & Proverbs 3:1–12","committedAngle":"Establishing non-negotiable spiritual rhythms, prayer habits, and kingdom priorities before the busyness of the year takes over.","unawareAngle":"Overcoming New Year anxiety, financial pressure, and uncertainty—discovering a steady foundation when resolutions fall short.","weeks":[{"weekNum":1,"date":"Jan 3","role":"The Hook","title":"Why Most Fresh Starts Fade by February","scripture":"Matthew 6:25–34","notes":"High-welcome New Year Sunday. Address everyday stress around money, career, and family security."},{"weekNum":2,"date":"Jan 10","role":"The Depth I","title":"Anchored in Wisdom, Not Hustle","scripture":"Proverbs 3:1–12","notes":"Unpack biblical trust vs. self-reliance for both seasoned believers and curious guests."},{"weekNum":3,"date":"Jan 17","role":"The Depth II","title":"Rhythms That Guard Your Soul","scripture":"Luke 5:15–16; Psalm 1","notes":"Deepen committed members in daily Scripture and Sabbath rest while keeping language jargon-free."},{"weekNum":4,"date":"Jan 24","role":"The Bridge","title":"Living Generously in a Self-Focused Year","scripture":"2 Corinthians 9:6–11","notes":"Challenge the congregation to bless one coworker or neighbor practically this week."},{"weekNum":5,"date":"Jan 31","role":"Week 5 Bonus (Q&A / Testimony)","title":"Real Stories of Starting Over & Live Q&A","scripture":"Lamentations 3:22–24","notes":"Feature 2 brief testimonies from RLCC members and answer anonymous text-in questions."}],"contentLoop":{"sundayTakeaway":"God does not ask you to predict 2027—He invites you to put His kingdom first one day at a time.","socialClips":"Clip 1 (Mon): \"Why willpower alone never cures New Year anxiety\" | Clip 2 (Wed): \"One 10-minute morning habit that changes your whole week\"","podcastAngle":"Casual conversation on realistic goal-setting for Filipino families juggling traffic, bills, and faith.","invitePrompt":"Ask a coworker over lunch: \"What is one thing you are hoping feels different in your life by December 2027?\"","checklist":{"sunday":true,"clips":false,"podcast":false,"invite":false}}},{"id":"feb","number":2,"shortName":"FEB","name":"February 2027","quarter":"Q1","sundays":["Feb 7","Feb 14","Feb 21","Feb 28"],"phAnchor":"Valentine's Day (Feb 14) / National Arts & Heart Month","culturalBridge":null,"track":"CORE_GROWTH","seriesTitle":"Unconditional: Love Beyond the Hugot","coreScripture":"1 Corinthians 13 & 1 John 4:7–21","committedAngle":"Deep theological dive into biblical agape love, covenant faithfulness, forgiveness, and Christlike maturity in church community.","unawareAngle":"Practical relationship wisdom—how to heal from relational wounds, set healthy boundaries, and love without burnout.","weeks":[{"weekNum":1,"date":"Feb 7","role":"The Hook","title":"Why Feelings Alone Cannot Carry a Relationship","scripture":"1 John 4:7–12","notes":"Contrast pop-culture romance with durable, self-giving love."},{"weekNum":2,"date":"Feb 14","role":"The Depth I","title":"Patience & Kindness Under Everyday Pressure","scripture":"1 Corinthians 13:1–7","notes":"Valentine’s Sunday—great for married couples, singles, and families alike."},{"weekNum":3,"date":"Feb 21","role":"The Depth II","title":"The Hardest Command: Forgiving When It Still Hurts","scripture":"Ephesians 4:29–32; Colossians 3:12–14","notes":"Address family resentment and unspoken grudges common in Filipino households."},{"weekNum":4,"date":"Feb 28","role":"The Bridge","title":"Loving People Who Are Hard to Love","scripture":"Luke 6:27–36","notes":"Practical reconciliation challenge for workplaces and extended families."}],"contentLoop":{"sundayTakeaway":"Real love is not a fleeting emotion—it is a daily decision empowered by how Christ loved us first.","socialClips":"Clip 1: \"Love vs. Hugot: What 1 Corinthians 13 actually says\" | Clip 2: \"How to forgive someone who never apologized\"","podcastAngle":"Navigating family expectations, boundaries, and singlehood in Philippine culture.","invitePrompt":"Share the Valentine’s Sunday clip on FB Stories with: \"Needed this reminder about patience at home.\"","checklist":{"sunday":false,"clips":false,"podcast":false,"invite":false}}},{"id":"mar","number":3,"shortName":"MAR","name":"March 2027","quarter":"Q1","sundays":["Mar 7","Mar 14","Mar 21 (Palm Sunday)","Mar 28 (Easter Sunday)"],"phAnchor":"Holy Week (Mar 21–28) & Easter Sunday (Mar 28, 2027)","culturalBridge":"Peak Holy Week / Easter Outreach","track":"FRONT_DOOR","seriesTitle":"The Great Exchange: Cross, Mercy & Empty Tomb","coreScripture":"Isaiah 53 & Luke 22–24","committedAngle":"Deepening awe at substitutionary atonement, the victory of the Resurrection, and living as Easter people.","unawareAngle":"Why Jesus’ sacrifice is not just a yearly tradition—how the Cross answers guilt, shame, and fear of death today.","weeks":[{"weekNum":1,"date":"Mar 7","role":"The Hook","title":"What Do We Do With Guilt We Cannot Fix?","scripture":"Isaiah 53:1–6","notes":"Launch Holy Week anticipation early; frame human longing for mercy and a clean slate."},{"weekNum":2,"date":"Mar 14","role":"The Depth I","title":"The Table of Grace & The Garden of Surrender","scripture":"Luke 22:14–23, 39–46","notes":"Prepare the congregation spiritually for Holy Week reflection and prayer."},{"weekNum":3,"date":"Mar 21","role":"The Depth II (Palm Sunday)","title":"The King Who Chose the Cross Over a Crown","scripture":"Luke 19:28–44; 23:32–49","notes":"Palm Sunday invitation focus before Holy Week provincial travel begins."},{"weekNum":4,"date":"Mar 28","role":"The Bridge (Easter Sunday)","title":"Because He Lives: Hope That Outlasts the Grave","scripture":"Luke 24:1–12, 36–49","notes":"Celebratory Easter service! High-clarity gospel presentation + livestream focus for traveling families."}],"contentLoop":{"sundayTakeaway":"At the Cross, Jesus took what we deserved so we could receive the life we could never earn.","socialClips":"Clip 1: \"More than a holiday: Why Easter changes Monday morning\" | Clip 2: \"When life feels like Saturday, Sunday is coming\"","podcastAngle":"Why Filipinos observe Semana Santa—and the personal freedom Jesus actually offers.","invitePrompt":"Invite a friend or relative to Palm Sunday (Mar 21) or Easter Sunday (Mar 28) worship & fellowship.","checklist":{"sunday":false,"clips":false,"podcast":false,"invite":false}}},{"id":"apr","number":4,"shortName":"APR","name":"April 2027","quarter":"Q2","sundays":["Apr 4","Apr 11","Apr 18","Apr 25"],"phAnchor":"EOSY / Graduation (Apr 6–7) & Araw ng Kagitingan Long Weekend (Apr 9–11)","culturalBridge":null,"track":"CORE_GROWTH","seriesTitle":"Next Steps: Wisdom for New Seasons","coreScripture":"Book of James (Chapters 1–5)","committedAngle":"Practical faith that works—perseverance under trials, taming the tongue, godly wisdom, and active obedience.","unawareAngle":"How to make wise decisions during major life transitions (graduation, job shifts, uncertain plans).","weeks":[{"weekNum":1,"date":"Apr 4","role":"The Hook","title":"When Life Does Not Go According to Plan","scripture":"James 1:1–18","notes":"Honor graduates and families navigating End-of-School-Year transitions."},{"weekNum":2,"date":"Apr 11","role":"The Depth I","title":"Faith That Shows Up in Real Life","scripture":"James 2:14–26","notes":"Long weekend Sunday (Apr 9 is Friday holiday)—keep message self-contained and impactful."},{"weekNum":3,"date":"Apr 18","role":"The Depth II","title":"Small Words, Massive Impact","scripture":"James 3:1–12","notes":"Digital speech, gossip, and speaking life in homes and online."},{"weekNum":4,"date":"Apr 25","role":"The Bridge","title":"Planning Tomorrow With Open Hands","scripture":"James 4:13–17; 5:7–11","notes":"Prayer commissioning for students entering college or the workforce."}],"contentLoop":{"sundayTakeaway":"Real faith is not measured by what we claim to believe, but by how we trust God when plans shift.","socialClips":"Clip 1: \"Advice for every 2027 graduate feeling pressured about the future\" | Clip 2: \"3 words to pause before posting online\"","podcastAngle":"Career discernment, rest after school, and hearing God’s wisdom in big decisions.","invitePrompt":"Send the Week 1 clip to a recent graduate or young professional navigating their next step.","checklist":{"sunday":false,"clips":false,"podcast":false,"invite":false}}},{"id":"may","number":5,"shortName":"MAY","name":"May 2027","quarter":"Q2","sundays":["May 2","May 9 (Mother’s Day)","May 16","May 23","May 30"],"phAnchor":"Summer Vacations, Town Fiestas & Mother's Day (May 9)","culturalBridge":null,"track":"CORE_GROWTH","seriesTitle":"Faithful in the Ordinary: Stories from Ruth & Hannah","coreScripture":"Book of Ruth & 1 Samuel 1–2","committedAngle":"Tracing God’s providence through quiet faithfulness, loyalty, prayer, and redemption in ordinary households.","unawareAngle":"Hope for everyday families—how God sees unseen sacrifices, grief, and prayers whispered in quiet seasons.","weeks":[{"weekNum":1,"date":"May 2","role":"The Hook","title":"When You Feel Unseen in a Busy Season","scripture":"1 Samuel 1:1–20","notes":"Hannah’s honest prayer—relatable to anyone carrying silent burdens."},{"weekNum":2,"date":"May 9","role":"The Depth I (Mother’s Day)","title":"A Legacy of Quiet Courage & Loyalty","scripture":"Ruth 1:1–18","notes":"Honor mothers, grandmothers, and spiritual moms without alienating those with complex family stories."},{"weekNum":3,"date":"May 16","role":"The Depth II","title":"Grace in the Field of Everyday Work","scripture":"Ruth 2:1–23","notes":"Seeing God’s provision in daily labor and integrity."},{"weekNum":4,"date":"May 23","role":"The Bridge","title":"A Redeemer Who Restores Broken Stories","scripture":"Ruth 4:1–17","notes":"Connect Boaz’s redemption to Christ’s welcome of outsiders into God’s family."},{"weekNum":5,"date":"May 30","role":"Week 5 Bonus (Mission & Community Focus)","title":"Celebrating God’s Faithfulness in Our Barangay","scripture":"1 Samuel 2:1–10","notes":"Community outreach testimonies and summer ministry highlights."}],"contentLoop":{"sundayTakeaway":"God is writing a bigger story of redemption through your quiet, everyday faithfulness.","socialClips":"Clip 1: \"A Mother’s Day reminder for tired moms\" | Clip 2: \"Why ordinary days matter to God\"","podcastAngle":"Honoring Filipino moms and how God works behind the scenes during slow seasons.","invitePrompt":"Invite your mom, tita, or a mom-friend to our Mother’s Day service on May 9.","checklist":{"sunday":false,"clips":false,"podcast":false,"invite":false}}},{"id":"jun","number":6,"shortName":"JUN","name":"June 2027","quarter":"Q2","sundays":["Jun 6","Jun 13","Jun 20 (Father’s Day)","Jun 27"],"phAnchor":"Balik Eskwela, Independence Day (Jun 12) & Father's Day (Jun 20)","culturalBridge":"Mid-Year Family & School Reset","track":"FRONT_DOOR","seriesTitle":"Stronger Homes: Building a Family That Lasts","coreScripture":"Deuteronomy 6:4–9; Joshua 24:14–15; Ephesians 5:21–6:4","committedAngle":"Biblical household discipleship—parents modeling authentic faith, spiritual leadership, and grace at home.","unawareAngle":"High-value, practical parenting and marriage wisdom as families reset routines for Balik Eskwela.","weeks":[{"weekNum":1,"date":"Jun 6","role":"The Hook","title":"What Our Kids Catch Even When We Are Not Teaching","scripture":"Deuteronomy 6:4–9","notes":"Balik Eskwela kickoff! Easy invite for neighbors and school parents."},{"weekNum":2,"date":"Jun 13","role":"The Depth I","title":"True Freedom Inside Your Own Four Walls","scripture":"Galatians 5:1, 13–15; Joshua 24:14–15","notes":"Independence Day weekend reflection on freedom from generational patterns."},{"weekNum":3,"date":"Jun 20","role":"The Depth II (Father’s Day)","title":"Strength That Serves: The Heart of a Godly Father","scripture":"Ephesians 6:1–4; Luke 15:11–24","notes":"Father’s Day celebration—cast a redemptive vision of fatherhood and mentorship."},{"weekNum":4,"date":"Jun 27","role":"The Bridge","title":"Opening Our Doors: Hospitality That Changes Neighbors","scripture":"Romans 12:9–13; 1 Peter 4:8–10","notes":"Challenge every household to host a neighbor, classmate’s family, or coworker for merienda/dinner."}],"contentLoop":{"sundayTakeaway":"A healthy church starts with grace-filled homes where Jesus is followed in ordinary moments.","socialClips":"Clip 1: \"3 habits to reduce Balik Eskwela stress at home\" | Clip 2: \"Father’s Day: What kids remember most about dad\"","podcastAngle":"Practical tips for Filipino parents balancing work commutes, gadgets, and family time.","invitePrompt":"Invite another parent from your child’s school or neighborhood to June’s Stronger Homes series.","checklist":{"sunday":false,"clips":false,"podcast":false,"invite":false}}},{"id":"jul","number":7,"shortName":"JUL","name":"July 2027","quarter":"Q3","sundays":["Jul 4","Jul 11","Jul 18","Jul 25"],"phAnchor":"Rainy / Typhoon Season Begins","culturalBridge":null,"track":"CORE_GROWTH","seriesTitle":"Unshakable: Faith When the Storms Hit","coreScripture":"Selected Psalms (Psalms 23, 27, 46, 130)","committedAngle":"Learning biblical lament, deep trust in God’s sovereignty, and worship in the middle of hardship.","unawareAngle":"How to stay emotionally and spiritually grounded when finances, health, or life feel stormy.","weeks":[{"weekNum":1,"date":"Jul 4","role":"The Hook","title":"Honest Faith When You Feel Overwhelmed","scripture":"Psalm 130:1–8","notes":"Give permission for honest grief and anxiety—God welcomes raw prayers."},{"weekNum":2,"date":"Jul 11","role":"The Depth I","title":"God Is Our Refuge When Everything Shakes","scripture":"Psalm 46:1–11","notes":"Resonate with rainy-season resilience while pointing to Christ’s unshakable kingdom."},{"weekNum":3,"date":"Jul 18","role":"The Depth II","title":"Courage to Wait on the Lord","scripture":"Psalm 27:1–14","notes":"Spiritual endurance when prayers are not answered overnight."},{"weekNum":4,"date":"Jul 25","role":"The Bridge","title":"Walking Through the Valley With the Good Shepherd","scripture":"Psalm 23:1–6; John 10:11–15","notes":"Equip members to comfort friends going through stormy seasons."}],"contentLoop":{"sundayTakeaway":"Peace is not the absence of storms—it is the presence of the Shepherd walking with you through them.","socialClips":"Clip 1: \"How to pray when you don’t even have the words\" | Clip 2: \"Peace in the middle of financial and life storms\"","podcastAngle":"Why biblical lament is healthier than pretending everything is fine.","invitePrompt":"Forward the weekday podcast to a friend going through a heavy season right now.","checklist":{"sunday":false,"clips":false,"podcast":false,"invite":false}}},{"id":"aug","number":8,"shortName":"AUG","name":"August 2027","quarter":"Q3","sundays":["Aug 1","Aug 8","Aug 15","Aug 22","Aug 29"],"phAnchor":"Buwan ng Wika & National Heroes Day (Aug 30)","culturalBridge":null,"track":"CORE_GROWTH","seriesTitle":"Salt & Light: Integrity Where You Work & Live","coreScripture":"Book of Daniel (Chapters 1–6) & Matthew 5:13–16","committedAngle":"Living with uncompromising conviction, excellence, and prayerful courage inside a secular culture.","unawareAngle":"How to maintain character, hope, and ethical integrity in workplaces and communities without becoming cynical.","weeks":[{"weekNum":1,"date":"Aug 1","role":"The Hook","title":"How to Keep Your Soul in a Compromise Culture","scripture":"Daniel 1:1–21","notes":"Connect daily workplace and school pressures to Daniel’s quiet resolve."},{"weekNum":2,"date":"Aug 8","role":"The Depth I","title":"Wisdom When Everyone Else Is Panicking","scripture":"Daniel 2:14–28","notes":"How believers bring calm, prayerful clarity to crises at work."},{"weekNum":3,"date":"Aug 15","role":"The Depth II","title":"Courage Under Fire: Even If He Does Not","scripture":"Daniel 3:13–28","notes":"Deep discipleship challenge on faithfulness regardless of outcomes."},{"weekNum":4,"date":"Aug 22","role":"The Bridge","title":"Excellence & Prayer That Silences Critics","scripture":"Daniel 6:1–23","notes":"National Heroes Day tie-in—everyday heroism through honesty and service."},{"weekNum":5,"date":"Aug 29","role":"Week 5 Bonus (Workplace & Service Commissioning)","title":"Blessing Our City & Workplaces","scripture":"Jeremiah 29:4–7; Matthew 5:13–16","notes":"Pray over teachers, healthcare workers, BPO/corporate staff, and public servants."}],"contentLoop":{"sundayTakeaway":"Your workplace is not an obstacle to your faith—it is the primary mission field where Christ shines through your integrity.","socialClips":"Clip 1: \"How to stay honest when cutting corners is normalized\" | Clip 2: \"What everyday heroism looks like in the Philippines\"","podcastAngle":"Faith at work: handling office politics, deadlines, and ethical dilemmas with grace.","invitePrompt":"Encourage a coworker this week by thanking them specifically for their integrity or hard work.","checklist":{"sunday":false,"clips":false,"podcast":false,"invite":false}}},{"id":"sep","number":9,"shortName":"SEP","name":"September 2027","quarter":"Q3","sundays":["Sep 5","Sep 12","Sep 19","Sep 26"],"phAnchor":"Start of \"Ber Months\" & National Teachers’ Month","culturalBridge":"\"Ber Months\" Relational Runway Begins","track":"CORE_GROWTH","seriesTitle":"Better Together: The Power of True Community","coreScripture":"Acts 2:42–47 & 1 Corinthians 12:12–27","committedAngle":"Activating spiritual gifts, deeper small-group fellowship, and shared ownership in RLCC’s mission.","unawareAngle":"Why real community and generosity cure modern loneliness and isolation.","weeks":[{"weekNum":1,"date":"Sep 5","role":"The Hook","title":"Connected Online, Lonely Inside","scripture":"Acts 2:42–47","notes":"Address modern isolation and introduce small groups / life groups clearly."},{"weekNum":2,"date":"Sep 12","role":"The Depth I","title":"Why the Church Needs What Only You Carry","scripture":"1 Corinthians 12:12–27","notes":"Equip committed members to discover and deploy their spiritual gifts."},{"weekNum":3,"date":"Sep 19","role":"The Depth II","title":"Carrying One Another’s Burdens Without Burnout","scripture":"Galatians 6:1–10","notes":"Healthy mutual care and honoring teachers & mentors during Teachers’ Month."},{"weekNum":4,"date":"Sep 26","role":"The Bridge","title":"Making Room at the Table for One More","scripture":"Luke 14:15–24","notes":"Launch the \"Ber Months\" prayer list: each member prays for 2–3 friends ahead of Christmas."}],"contentLoop":{"sundayTakeaway":"We were never designed to follow Jesus—or carry life’s weight—in isolation.","socialClips":"Clip 1: \"Why 1,000 online friends still can’t replace 3 real ones\" | Clip 2: \"Honoring Filipino teachers who shape our future\"","podcastAngle":"How to build adult friendships in Metro Manila / urban life when everyone is busy.","invitePrompt":"Invite a friend to your small group hangout or coffee after Sunday worship.","checklist":{"sunday":false,"clips":false,"podcast":false,"invite":false}}},{"id":"oct","number":10,"shortName":"OCT","name":"October 2027","quarter":"Q4","sundays":["Oct 3","Oct 10","Oct 17","Oct 24","Oct 31"],"phAnchor":"Mid-Term / Pre-Undas Preparation","culturalBridge":null,"track":"CORE_GROWTH","seriesTitle":"Unfinished: Joy & Endurance in Every Season","coreScripture":"Book of Philippians (Chapters 1–4)","committedAngle":"Christ-centered joy, gospel partnership, humility like Christ (Phil 2), and pressing on toward the prize.","unawareAngle":"Finding peace and contentment in a culture driven by comparison, hustle, and mental fatigue.","weeks":[{"weekNum":1,"date":"Oct 3","role":"The Hook","title":"Can You Have Joy Before Your Circumstances Change?","scripture":"Philippians 1:3–18","notes":"Paul writing from prison—reframing joy vs. temporary happiness."},{"weekNum":2,"date":"Oct 10","role":"The Depth I","title":"The Mindset of Christ in a Self-Promoting World","scripture":"Philippians 2:1–11","notes":"Deep Christological hymn—humility as the secret to unity."},{"weekNum":3,"date":"Oct 17","role":"The Depth II","title":"Letting Go of Yesterday to Press On Today","scripture":"Philippians 3:7–16","notes":"Freedom from past regrets and performance-based identity."},{"weekNum":4,"date":"Oct 24","role":"The Bridge","title":"Trading Anxiety for God’s Guarding Peace","scripture":"Philippians 4:4–9","notes":"Practical prayer & gratitude rhythm for burnout and mental fatigue."},{"weekNum":5,"date":"Oct 31","role":"Week 5 Bonus (Undas Eve Bridge)","title":"Where Our True Citizenship Belongs","scripture":"Philippians 3:20–21; 1:21–24","notes":"Oct 31 Sunday leads directly into Undas (Nov 1–2)—set up November’s eternal hope focus."}],"contentLoop":{"sundayTakeaway":"Christian joy is anchored in who Jesus is, not in whether everything around us is easy.","socialClips":"Clip 1: \"How to break free from constant comparison\" | Clip 2: \"A 3-step prayer rhythm from Philippians 4 for anxious nights\"","podcastAngle":"Dealing with year-end burnout and finding contentment in right now.","invitePrompt":"Check in on someone on your \"Ber Months\" prayer list with an encouraging message.","checklist":{"sunday":false,"clips":false,"podcast":false,"invite":false}}},{"id":"nov","number":11,"shortName":"NOV","name":"November 2027","quarter":"Q4","sundays":["Nov 7","Nov 14","Nov 21","Nov 28"],"phAnchor":"Undas (Nov 1–2) & Year-End Push","culturalBridge":"Undas Cultural Bridge (Grief, Legacy & Eternity)","track":"CORE_GROWTH","seriesTitle":"Beyond the Grave: Grief, Hope & Eternal Life","coreScripture":"1 Thessalonians 4:13–5:11; John 11:17–27; Revelation 21:1–5","committedAngle":"Biblical eschatology, living with eternal perspective, stewarding our time, and comforting the grieving.","unawareAngle":"Honest, compassionate answers about grief, loss, and what happens after death right around Undas.","weeks":[{"weekNum":1,"date":"Nov 7","role":"The Hook (Cultural Bridge)","title":"How to Grieve Without Losing Hope","scripture":"1 Thessalonians 4:13–18; John 11:25–26","notes":"Right after Undas cemetery visits—address loss and Jesus as the Resurrection and the Life."},{"weekNum":2,"date":"Nov 14","role":"The Depth I","title":"What Heaven Actually Looks Like","scripture":"Revelation 21:1–7","notes":"Clear away myths about heaven; paint the biblical hope of God’s renewed creation."},{"weekNum":3,"date":"Nov 21","role":"The Depth II","title":"Living Ready Without Living in Fear","scripture":"1 Thessalonians 5:1–11","notes":"Spiritual alertness, encouragement, and peace about Christ’s return."},{"weekNum":4,"date":"Nov 28","role":"The Bridge","title":"Leaving a Legacy That Outlives You","scripture":"Psalm 90:12; 2 Timothy 4:6–8","notes":"Transition into December by inviting friends to hear the story of Hope."}],"contentLoop":{"sundayTakeaway":"Because Jesus conquered death, grief is real—but it never gets the final word.","socialClips":"Clip 1: \"Undas reflection: Why Christians grieve differently\" | Clip 2: \"What the Bible actually says happens after we die\"","podcastAngle":"Comforting grieving friends and talking about eternity naturally in Filipino families.","invitePrompt":"Share the Week 1 Undas clip for anyone remembering a loved one this November.","checklist":{"sunday":false,"clips":false,"podcast":false,"invite":false}}},{"id":"dec","number":12,"shortName":"DEC","name":"December 2027","quarter":"Q4","sundays":["Dec 5","Dec 12","Dec 19","Dec 26"],"phAnchor":"Peak Christmas Season & Balikbayan Family Reunions","culturalBridge":"Peak Christmas Celebration Outreach","track":"FRONT_DOOR","seriesTitle":"God With Us: Peace for Every Table","coreScripture":"Isaiah 9:2–7; Matthew 1:18–25; Luke 2:1–20","committedAngle":"Wonder at the Incarnation—the eternal Son taking on flesh to rescue and dwell with His people.","unawareAngle":"Warm, welcoming Christmas celebration offering real peace amid holiday stress, family tension, and loneliness.","weeks":[{"weekNum":1,"date":"Dec 5","role":"The Hook","title":"Light for People Walking in the Dark","scripture":"Isaiah 9:2–7","notes":"Kick off December Christmas atmosphere—warm, hopeful, and easy to invite guests."},{"weekNum":2,"date":"Dec 12","role":"The Depth I","title":"Emmanuel: When God Steps Into Our Mess","scripture":"Matthew 1:18–25","notes":"Joseph’s story—God meeting ordinary people in complicated, unexpected circumstances."},{"weekNum":3,"date":"Dec 19","role":"The Depth II (Christmas Celebration)","title":"Good News of Great Joy for All People","scripture":"Luke 2:1–20","notes":"Main Christmas celebration Sunday! Welcome balikbayans, whole families, and first-time guests."},{"weekNum":4,"date":"Dec 26","role":"The Bridge (Year-End Gratitude)","title":"Carrying Christmas Peace Into 2028","scripture":"Luke 2:19–20; Colossians 3:15–17","notes":"Reflect on God’s faithfulness across 2027 and invite guests back for January’s New Year series."}],"contentLoop":{"sundayTakeaway":"Christmas means you never have to face life alone—God came near to bring peace to your table.","socialClips":"Clip 1: \"Feeling lonely during the happiest season of the year?\" | Clip 2: \"The real meaning of Emmanuel in 60 seconds\"","podcastAngle":"Enjoying Christmas reunions with grace and keeping Christ at the center of Noche Buena.","invitePrompt":"Invite your \"Ber Months\" prayer friends and returning relatives to RLCC’s Dec 19 Christmas Sunday!","checklist":{"sunday":false,"clips":false,"podcast":false,"invite":false}}}];
+
+const WELCOME = {
+  kicker: 'RLCC Preaching & Media Team',
+  headline: '2027 Sermon Series Planner',
+  lead: 'Twelve monthly series shaped around the Philippine calendar, so the Word feeds those who are committed and welcomes those who are still wondering.',
+  points: [
+    'See the whole year at a glance: each month’s series, Scripture, and Sunday-by-Sunday arc.',
+    'Plan around the Sunday message with a shareable takeaway, short clips, a podcast tie-in, and an invite prompt.',
+    'Install it on your phone, then print or export the plan for team meetings.',
+  ],
+  approvalNote: 'Each request is reviewed. After approval, your passcode is emailed to you.',
+};
+const COURSE_BLURB = '';
+
+Object.assign(IC, {
+  plan: svg('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', 22),
+  play: svg('<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>', 22),
+  out: svg('<path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>', 22),
+});
+const APP_TABS = [
+  { k:'plan', label:'Plan', icon:IC.plan, html:() => planHTML() },
+  { k:'play', label:'Playbook', icon:IC.play, html:() => playHTML() },
+  { k:'out', label:'Export', icon:IC.out, html:() => outHTML() },
+];
+
+/* ---------- data helpers ---------- */
+const V = { track:'ALL', qtr:'ALL', q:'', edit:null, cf:null, stat:'Changes save automatically' };
+const SAVE = { t:{}, busy:{}, dirty:{} };
+const clone = o => JSON.parse(JSON.stringify(o));
+const canEdit = () => !!(S.data && S.data.member && S.data.member.isAdmin);
+const PL = () => S.data.plan || (S.data.plan = {});
+const FD = m => m.track === 'FRONT_DOOR';
+const tag = m => `<span class="tag ${FD(m) ? 'fd' : 'cg'}">${FD(m) ? 'Front-Door' : 'Core Growth'}</span>`;
+const editsOf = m => ({
+  track:m.track, seriesTitle:m.seriesTitle, coreScripture:m.coreScripture, phAnchor:m.phAnchor,
+  committedAngle:m.committedAngle, unawareAngle:m.unawareAngle,
+  weeks:m.weeks.map(w => ({ title:w.title, scripture:w.scripture, notes:w.notes })),
+  contentLoop:{ sundayTakeaway:m.contentLoop.sundayTakeaway, socialClips:m.contentLoop.socialClips, podcastAngle:m.contentLoop.podcastAngle, invitePrompt:m.contentLoop.invitePrompt, checklist:clone(m.contentLoop.checklist) },
+});
+function merge(def, sv){
+  const m = clone(def); if (!sv || !sv.data) return m; const d = sv.data;
+  ['track','seriesTitle','coreScripture','phAnchor','committedAngle','unawareAngle'].forEach(k => { if (typeof d[k] === 'string') m[k] = d[k]; });
+  (d.weeks || []).forEach((w, i) => { if (m.weeks[i] && w) ['title','scripture','notes'].forEach(k => { if (typeof w[k] === 'string') m.weeks[i][k] = w[k]; }); });
+  const L = d.contentLoop;
+  if (L) { ['sundayTakeaway','socialClips','podcastAngle','invitePrompt'].forEach(k => { if (typeof L[k] === 'string') m.contentLoop[k] = L[k]; }); if (L.checklist) Object.keys(m.contentLoop.checklist).forEach(k => { m.contentLoop.checklist[k] = !!L.checklist[k]; }); }
+  return m;
+}
+const getM = id => merge(DEFAULT_PLAN.find(m => m.id === id), PL()[id]);
+const allM = () => DEFAULT_PLAN.map(m => merge(m, PL()[m.id]));
+function ensure(id){ const P = PL(); if (!P[id]) P[id] = { data:editsOf(DEFAULT_PLAN.find(m => m.id === id)), updated:'', by:'' }; return P[id]; }
+
+/* ---------- autosave (one save in flight per month) ---------- */
+function setStat(t){ V.stat = t; const el = document.getElementById('saveStat'); if (el) el.textContent = t; }
+function touch(id){ setStat('Saving…'); clearTimeout(SAVE.t[id]); SAVE.t[id] = setTimeout(() => flush(id), 900); }
+async function flush(id){
+  clearTimeout(SAVE.t[id]); delete SAVE.t[id];
+  const e = PL()[id]; if (!e) return;
+  if (SAVE.busy[id]) { SAVE.dirty[id] = true; return; }
+  SAVE.busy[id] = true;
+  const r = await call('savePlan', { month:id, data:e.data, base:e.updated || '' });
+  SAVE.busy[id] = false;
+  if (r.ok) { e.updated = r.updated; e.by = r.by; if (SAVE.dirty[id]) { SAVE.dirty[id] = false; return flush(id); } setStat('Saved'); }
+  else if (r.error === 'conflict' && r.latest) { PL()[id] = r.latest; SAVE.dirty[id] = false; setStat('Changes save automatically'); toast('Someone else just updated this month. Their version is showing now.'); render(); }
+  else { setStat('Not saved yet'); toast(r.message || 'Could not save. Check your connection.'); }
+}
+const flushAll = () => Object.keys(SAVE.t).forEach(flush);
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushAll(); });
+
+function setField(id, g, w, f, v){
+  const d = ensure(id).data;
+  if (g === 'm') d[f] = v; else if (g === 'w') d.weeks[w][f] = v; else d.contentLoop[f] = v;
+  touch(id);
+}
+
+/* ---------- Plan tab ---------- */
+function planHTML(){
+  if (V.edit) return editHTML(V.edit);
+  const ms = allM(), fd = ms.filter(FD);
+  return `<h1 class="h1">${greeting()}, ${esc(first(S.data.member.name))}.</h1>
+  <p class="lead2">The 2027 plan at a glance. Tap a month to open its series${canEdit() ? ' and edit it' : ''}.</p>
+  <p class="kpi"><strong>${ms.length}</strong> series · <strong>${ms.reduce((n, m) => n + m.sundays.length, 0)}</strong> Sundays · <strong>${fd.length}</strong> Front-Door (${fd.map(m => m.shortName).join(', ') || 'none'}) · <strong>${ms.length - fd.length}</strong> Core Growth</p>
+  <div class="chips" role="group" aria-label="Track">${[['ALL','All months'],['FRONT_DOOR','Front-Door'],['CORE_GROWTH','Core Growth']].map(([k, l]) => `<button class="chip" aria-pressed="${V.track === k}" data-act="ftrack" data-v="${k}">${l}</button>`).join('')}</div>
+  <div class="chips" role="group" aria-label="Quarter">${['ALL','Q1','Q2','Q3','Q4'].map(k => `<button class="chip" aria-pressed="${V.qtr === k}" data-act="fqtr" data-v="${k}">${k === 'ALL' ? 'All quarters' : k}</button>`).join('')}</div>
+  <label class="f"><span class="sr">Search the plan</span><input data-f="search" type="search" placeholder="Search series, Scripture, or Philippine anchor" value="${esc(V.q)}"></label>
+  <div id="grid" class="mgrid">${gridHTML()}</div>${cfHTML()}`;
+}
+function gridHTML(){
+  const q = V.q.trim().toLowerCase();
+  const L = allM().filter(m => (V.track === 'ALL' || m.track === V.track) && (V.qtr === 'ALL' || m.quarter === V.qtr) &&
+    (!q || [m.name, m.phAnchor, m.seriesTitle, m.coreScripture, m.committedAngle, m.unawareAngle, ...m.weeks.map(w => w.title)].join(' ').toLowerCase().includes(q)));
+  if (!L.length) return '<div class="empty" style="grid-column:1/-1">No series match. Try clearing the search or the filters.</div>';
+  return L.map(m => { const done = Object.values(m.contentLoop.checklist).filter(Boolean).length;
+    return `<button class="mcard ${FD(m) ? 'fd' : ''}" data-act="open" data-id="${m.id}"><span class="mtop"><b class="mon">${m.shortName} · ${m.quarter}</b>${tag(m)}</span><span class="mname">${esc(m.name)} · ${m.sundays.length} Sundays</span><span class="anchor">${esc(m.phAnchor)}</span><span class="stitle">“${esc(m.seriesTitle)}”</span><span class="scr">${esc(m.coreScripture)}</span><span class="aud"><b>Committed</b> ${esc(m.committedAngle)}</span><span class="aud"><b>Unaware</b> ${esc(m.unawareAngle)}</span><span class="loop">Loop: ${done}/4 ready</span></button>`; }).join('');
+}
+
+/* ---------- month editor ---------- */
+function editHTML(id){
+  const m = getM(id), ed = canEdit(), i = DEFAULT_PLAN.findIndex(x => x.id === id), e = PL()[id], L = m.contentLoop;
+  const fld = (lab, g, f, val, o) => { o = o || {};
+    if (!ed) return `<div class="ro"><b>${lab}</b><p>${esc(val) || '—'}</p></div>`;
+    const a = `data-g="${g}" data-w="${o.w == null ? '' : o.w}" data-f="${f}"`;
+    return `<label class="f">${lab}${o.ta ? `<textarea ${a} rows="${o.ta}">${esc(val)}</textarea>` : `<input ${a} value="${esc(val)}">`}</label>`; };
+  const ck = [['sunday','Sunday takeaway'],['clips','Two 60-second clips'],['podcast','Podcast tie-in'],['invite','Invite prompt']];
+  return `<div class="row-b" style="justify-content:space-between;margin:0 0 10px"><button class="btn btn-ghost btn-sm" data-act="back">‹ All months</button><span class="row-b"><button class="btn btn-ghost btn-sm" data-act="nav" data-v="-1" ${i === 0 ? 'disabled' : ''} aria-label="Previous month">‹ Prev</button><button class="btn btn-ghost btn-sm" data-act="nav" data-v="1" ${i === 11 ? 'disabled' : ''} aria-label="Next month">Next ›</button></span></div>
+  <h1 class="h1">${esc(m.name)}</h1><p class="lead2">${m.sundays.length} Sundays: ${m.sundays.map(esc).join(', ')}</p>
+  ${ed ? '' : '<p class="ok-box" style="margin-bottom:14px">You can read and print this plan. Editing is for the preaching team.</p>'}
+  <div class="stack">
+  <div class="card stack"><div><b>Track</b><div class="chips" style="margin:6px 0 0">${[['FRONT_DOOR','Front-Door (outreach-first)'],['CORE_GROWTH','Core Growth (discipleship-first)']].map(([k, l]) => ed ? `<button class="chip" aria-pressed="${m.track === k}" data-act="settrack" data-v="${k}">${l}</button>` : (m.track === k ? `<span class="tag ${k === 'FRONT_DOOR' ? 'fd' : 'cg'}">${l}</span>` : '')).join('')}</div></div>
+  ${fld('Series title','m','seriesTitle',m.seriesTitle)}${fld('Core Scripture or book','m','coreScripture',m.coreScripture)}${fld('Philippine cultural anchor','m','phAnchor',m.phAnchor)}
+  ${fld('For the committed and interested','m','committedAngle',m.committedAngle,{ta:3})}${fld('For the unaware (outsiders)','m','unawareAngle',m.unawareAngle,{ta:3})}</div>
+  <h2 class="h2">Sunday-by-Sunday arc</h2>
+  ${m.weeks.map((w, k) => `<div class="card stack"><div><b>Week ${w.weekNum} · ${esc(w.date)}</b><br><span class="p-note">${esc(w.role)}</span></div>${fld('Scripture','w','scripture',w.scripture,{w:k})}${fld('Message title','w','title',w.title,{w:k})}${fld('Preaching angle and notes','w','notes',w.notes,{w:k,ta:3})}</div>`).join('')}
+  <h2 class="h2">Content and outreach loop</h2>
+  <div class="card stack"><div class="chips" style="margin:0">${ck.map(([k, l]) => `<button class="chip" aria-pressed="${!!L.checklist[k]}" data-act="toggleloop" data-v="${k}" ${ed ? '' : 'disabled'}>${L.checklist[k] ? '✓ ' : ''}${l}</button>`).join('')}</div>
+  ${fld('Sunday shareable takeaway','l','sundayTakeaway',L.sundayTakeaway,{ta:2})}${fld('Mon–Wed 60-second clips (FB and YouTube captions)','l','socialClips',L.socialClips,{ta:3})}${fld('Weekday podcast tie-in angle','l','podcastAngle',L.podcastAngle,{ta:2})}${fld('Invite prompt for the congregation','l','invitePrompt',L.invitePrompt,{ta:2})}</div>
+  ${ed ? `<p class="hint" id="saveStat" role="status">${esc(V.stat)}</p>${e && e.updated ? `<p class="hint" style="margin-top:0">Last saved by ${esc(e.by || 'someone')} · ${esc(e.updated.replace('T', ' ').slice(0, 16))}</p>` : ''}${e ? `<div><button class="btn btn-ghost btn-sm" data-act="askreset" data-id="${id}">Reset this month to the default</button></div>` : ''}` : ''}
+  </div>${cfHTML()}`;
+}
+const cfHTML = () => V.cf ? `<div class="cfwrap" role="dialog" aria-modal="true" aria-label="${esc(V.cf.t)}"><div class="card stack"><h2 class="h2" style="margin:0">${esc(V.cf.t)}</h2><p style="margin:0">${esc(V.cf.m)}</p><div class="row-b"><button id="cfNo" class="btn btn-ghost" data-act="cfno">Keep my edits</button><button class="btn btn-primary" data-act="cfyes">Yes, reset</button></div></div></div>` : '';
+
+/* ---------- Playbook tab ---------- */
+const TRACKS = [
+  ['fd','4 months a year','Front-Door months (outreach-first)','Scheduled at peak Philippine cultural reset points: January (New Year), March (Holy Week and Easter on Mar 28), June (Balik Eskwela and Father’s Day), and December (Christmas reunions).',['Series titles, artwork, and Sunday hooks center on pressing everyday questions.','The congregation is coached to invite coworkers, neighbors, and family.','Preaching still delivers rich biblical substance so committed members grow deeply.']],
+  ['cg','8 months a year','Core Growth months (discipleship-first)','Verse-by-verse books of the Bible, spiritual rhythms, and doctrinal clarity, with November (Undas) as an intentional bridge on grief, eternity, and hope.',['Feeds the committed and interested with depth and spiritual formation.','Stays outsider-accessible by translating church jargon into plain Taglish or English.','Short weekday clips pull relatable life wisdom for The Unaware scrolling online.']],
+];
+const ARC = [['Week 1','The Hook','Frame the universal human tension or big life question. Make this the clearest, highest-hospitality Sunday for first-time guests.'],['Week 2','The Depth I','Open the core biblical text and theological foundation. Anchor the room in Scripture while explaining context for newcomers.'],['Week 3','The Depth II','Explore harder nuances, heart posture, and spiritual formation that challenge committed believers toward maturity.'],['Week 4','The Bridge','Land the series with concrete obedience and a relational challenge, equipping members to talk about faith with The Unaware.']];
+const LOOP = [['SUN','Unified Sunday message and shareable takeaway','Preach to the room with biblical depth, closing with one clear, non-preachy takeaway or lunch-table question members can ask friends.'],['M–W','Two 60-second short-form clips (FB and YouTube)','Extract one relatable struggle moment and one practical insight from the livestream. Frame captions around the life question, not church promo, so outsiders engage naturally.'],['THU','Weekday audio podcast tie-in','Unpack the everyday, conversational side of Sunday’s passage in a warm tone that members can forward via Messenger or Viber to a friend having a rough week.']];
+const NOTES = [['Early Easter (March 28, 2027)','Palm Sunday is Mar 21 and Easter is Mar 28. Maximize livestream quality and shareable clips, since many families travel during Holy Week (Mar 25–28).'],['April long weekend (Apr 9–11)','Araw ng Kagitingan falls on Friday, Apr 9, right after end-of-school-year and graduations. Keep April’s Core Growth study resilient for lighter travel attendance.'],['“Ber months” runway (Sep–Nov)','Use September to November to coach members to pray for and build relationships with coworkers and neighbors ahead of December Christmas invites.']];
+function playHTML(){
+  return `<h1 class="h1">Preaching playbook</h1>
+  <p class="lead2"><strong>One unified message, two clear entry points.</strong> Because RLCC shifts series every month, Scripture is never diluted for Sunday regulars and first-time guests are not lost in insider church language. The core biblical message stays fixed, while its cultural packaging and weekday distribution change.</p>
+  <div class="stack">${TRACKS.map(t => `<div class="card stack tr-${t[0]}"><div><span class="p-note">${t[1]}</span><h2 class="h2" style="margin:2px 0 0">${t[2]}</h2></div><p style="margin:0">${t[3]}</p><ul class="bl">${t[4].map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('')}
+  <h2 class="h2">The standard 4-week arc</h2><p class="lead2" style="margin:-6px 0 0">A repeatable monthly structure prevents creative burnout and trains RLCC when to invite. Five-Sunday months in 2027: Jan, May, Aug, Oct.</p>
+  <div class="mgrid" style="margin:0">${ARC.map((a, i) => `<div class="card"><span class="tag ${i % 3 === 0 ? 'fd' : 'cg'}">${a[0]}</span><h3 class="h3">${a[1]}</h3><p style="margin:0">${a[2]}</p></div>`).join('')}</div>
+  <h2 class="h2">Weekly content and outreach loop</h2>${LOOP.map(l => `<div class="card loopr"><b class="day">${l[0]}</b><div><b>${l[1]}</b><p style="margin:4px 0 0">${l[2]}</p></div></div>`).join('')}
+  <h2 class="h2">2027 Philippine rhythm notes</h2>${NOTES.map(n => `<div class="card"><b>${n[0]}</b><p style="margin:4px 0 0">${n[1]}</p></div>`).join('')}</div>`;
+}
+
+/* ---------- Export tab ---------- */
+function mdText(){
+  let s = '# RLCC 2027 Sermon Series Planner (Philippine Calendar)\n**Strategy:** Dual-track rhythm, reaching both the committed and The Unaware\n\n---\n\n';
+  allM().forEach(m => { const L = m.contentLoop;
+    s += `## ${m.name}: "${m.seriesTitle}"\n- **Track:** ${FD(m) ? 'Front-Door (Outreach-First)' : 'Core Growth (Discipleship-First)'}\n- **Philippine calendar anchor:** ${m.phAnchor}\n- **Core Scripture:** ${m.coreScripture}\n- **For the committed and interested:** ${m.committedAngle}\n- **For the unaware:** ${m.unawareAngle}\n\n### Weekly arc\n${m.weeks.map(w => `- **Week ${w.weekNum} (${w.date}) [${w.role}]:** *${w.title}* (${w.scripture}) - ${w.notes}`).join('\n')}\n\n### Content and outreach loop\n- **Sunday takeaway:** ${L.sundayTakeaway}\n- **Social clips (FB/YT):** ${L.socialClips}\n- **Weekday podcast:** ${L.podcastAngle}\n- **Invite prompt:** ${L.invitePrompt}\n\n---\n\n`; });
+  return s;
+}
+function outHTML(){
+  return `<h1 class="h1">Export and print</h1><p class="lead2">A clean annual overview for team meetings, printing, or pasting into Google Docs.</p>
+  <div class="row-b noprint" style="margin-bottom:16px"><button class="btn btn-primary btn-sm" data-act="copyplan">Copy text</button><button class="btn btn-ghost btn-sm" data-act="dlmd">Markdown</button><button class="btn btn-ghost btn-sm" data-act="dljson">JSON</button><button class="btn btn-ghost btn-sm" data-act="printplan">Print / Save PDF</button></div>
+  <div class="stack">${allM().map(m => `<div class="card pm"><span class="p-note">${m.quarter} · ${esc(m.phAnchor)}</span><h2 class="h2" style="margin:2px 0 6px">${esc(m.name)}: “${esc(m.seriesTitle)}”</h2><p style="margin:0 0 8px">${tag(m)} <b>${esc(m.coreScripture)}</b></p><p class="p-note"><b>Committed:</b> ${esc(m.committedAngle)}</p><p class="p-note"><b>Unaware:</b> ${esc(m.unawareAngle)}</p><ul class="wl">${m.weeks.map(w => `<li><b>Wk ${w.weekNum} (${esc(w.date)}) · ${esc(w.role)}:</b> ${esc(w.title)} <i>${esc(w.scripture)}</i></li>`).join('')}</ul></div>`).join('')}</div>`;
+}
+function dl(n, c, t){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([c], { type:t + ';charset=utf-8' })); a.download = n; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Downloaded ' + n); }
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); toast('Copied the full plan.'); }
+  catch (e) { const x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(x); x.select(); try { document.execCommand('copy'); toast('Copied the full plan.'); } catch (_) { toast('Could not copy. Try Markdown instead.'); } x.remove(); }
+}
+
+/* ---------- events ---------- */
+$app.addEventListener('input', e => {
+  const t = e.target, f = t.dataset.f; if (!f) return;
+  if (f === 'search') { V.q = t.value; const g = document.getElementById('grid'); if (g) g.innerHTML = gridHTML(); return; }
+  if (canEdit() && V.edit) setField(V.edit, t.dataset.g, +t.dataset.w, f, t.value);
+});
+async function appClick(a, el){
+  const id = el.dataset.id, v = el.dataset.v, top = () => window.scrollTo(0, 0);
+  if (a === 'open') { V.edit = id; render(); top(); }
+  else if (a === 'back') { flushAll(); V.edit = null; render(); top(); }
+  else if (a === 'nav') { flushAll(); const n = DEFAULT_PLAN[DEFAULT_PLAN.findIndex(m => m.id === V.edit) + (+v)]; if (n) { V.edit = n.id; render(); top(); } }
+  else if (a === 'ftrack') { V.track = v; render(); }
+  else if (a === 'fqtr') { V.qtr = v; render(); }
+  else if (a === 'settrack' && canEdit()) { setField(V.edit, 'm', 0, 'track', v); render(); }
+  else if (a === 'toggleloop' && canEdit()) { const c = ensure(V.edit).data.contentLoop.checklist; c[v] = !c[v]; touch(V.edit); render(); }
+  else if (a === 'askreset') { V.cf = { id, t:'Reset this month?', m:'This brings back the original 2027 plan for this month and removes your edits.' }; S.focus = '#cfNo'; render(); }
+  else if (a === 'cfno') { V.cf = null; render(); }
+  else if (a === 'cfyes') { const m = V.cf.id; clearTimeout(SAVE.t[m]); delete SAVE.t[m]; V.cf = null; const r = await call('resetPlan', { month:m }); toast(r.ok ? 'Back to the default.' : (r.message || 'Could not reset that month.')); render(); }
+  else if (a === 'copyplan') copyText(mdText());
+  else if (a === 'dlmd') dl('RLCC-2027-Sermon-Series-Plan.md', mdText(), 'text/markdown');
+  else if (a === 'dljson') dl('RLCC-2027-Sermon-Series-Plan.json', JSON.stringify(allM(), null, 2), 'application/json');
+  else if (a === 'printplan') window.print();
+}
+function appSubmit(f){}
+function appChange(el){}
+function appTabOpened(k){ flushAll(); }
+
+/* ---------- preview mode ---------- */
+function appMockState(app){ return { plan: app.plan || {} }; }
+function appMock(b, app){
+  app.plan = app.plan || {};
+  if (b.action === 'savePlan') { const u = new Date().toISOString().slice(0, 19); app.plan[b.month] = { data:b.data, updated:u, by:'You' }; return { ok:true, updated:u, by:'You' }; }
+  if (b.action === 'resetPlan') { delete app.plan[b.month]; return { ok:true, stateChanged:true }; }
+}
+
+boot();
+</script>
+</body>
+</html>
